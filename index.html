@@ -1,10 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citatgenerator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
 <body>
+<header>
+    <h1>
+        Inspiration för dagen
+    </h1>
 
+    <button id="theme-btn" type="button">
+        🌙 Mörkt läge
+    </button>
+</header>
+<main>
+    <article class="quote-card">
+        <p id="quote-category"></p>
+
+        <blockquote id="quote-text"></blockquote>
+
+        <p id="quote-author"></p>
+
+        <div class="quote-actions">
+
+            <button id="new-quote-btn" type="button">
+                🔄 Nytt citat
+            </button>
+
+            <button id="fav-btn" type="button" aria-pressed="false">
+                ☆ Markera som favorit
+            </button>
+
+        </div>
+    </article>
+
+
+</main>
+<footer>
+    <p>	&copy; Fredrik Larsson-Snygg 2026</p>
+</footer>
 </body>
 </html>
