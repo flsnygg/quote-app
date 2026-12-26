@@ -1,4 +1,33 @@
-* {
+:root {
+    --background-color: #f4f4f9;
+    --text-color: #333;
+    --card-color: #fff;
+    --category-color: #666;
+    --button-color: #333;
+    --button-text-color: #fff;
+    --button-hover-color: #555;
+    --focus-color: #2563eb;
+    --favorite-border-color: #e11d48;
+    --favorite-background-color: #fff1f2;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+    --background-color: #121212;
+    --text-color: #f4f4f9;
+    --card-color: #1e1e1e;
+    --category-color: #aaa;
+    --button-color: #444;
+    --button-hover-color: #666;
+    --focus-color: #60a5fa;
+    --favorite-border-color: #fb7185;
+    --favorite-background-color: #3b1a24;
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -6,8 +35,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f4f9;
-    color: #333;
+    background-color: var(--background-color);
+    color: var(--text-color);
     min-height: 100vh;
     line-height: 1.6;
     display: flex;
@@ -36,12 +65,13 @@ footer {
 }
 
 .quote-card {
-    background-color: #fff;
+    background-color: var(--card-color);
     width: 100%;
     max-width: 600px;
     padding: 30px;
+    border: 2px solid transparent;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--card-shadow);
     text-align: center;
 }
 
@@ -49,7 +79,7 @@ footer {
     font-size: 0.85rem;
     font-weight: bold;
     text-transform: uppercase;
-    color: #666;
+    color: var(--category-color);
     margin-bottom: 15px;
 }
 
@@ -66,3 +96,54 @@ footer {
     margin-bottom: 25px;
 }
 
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.quote-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button:hover {
+    background-color: var(--button-hover-color);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+.quote-card.is-favorite {
+    border-color: var(--favorite-border-color);
+    background-color: var(--favorite-background-color);
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .quote-card {
+        padding: 20px;
+    }
+
+    #quote-text {
+        font-size: 1.25rem;
+    }
+
+    .quote-actions {
+        flex-direction: column;
+    }
+}
