@@ -14,9 +14,13 @@ const themeBtn = document.querySelector('#theme-btn');
 async function loadQuotes() {
     try {
         const response = await fetch('quotes.json');
-        allQuotes = await response.json();
 
+        if (!response.ok) {
+            throw new Error("Kunde inte hämta quotes.json");
+        }
+        allQuotes = await response.json();
         displayRandomQuote();
+
     } catch (error) {
         console.error("Kunde inte ladda quotes.json:", error);
     }
